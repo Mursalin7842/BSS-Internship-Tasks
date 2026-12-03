@@ -1,15 +1,57 @@
-alert("well i guess this works --mursaline :)");
-
 const defualtResult = 0;
-
 let currentResult =  defualtResult;
 
-currentResult= currentResult + 10;
+let logentries = [];
 
-let calcDescription= defualtResult + " + 10" + " ' ' ' " + ' " ';
+function description(operator , resultBeforeCalc, calcNumber){
+    const calcDes = `Result = ${resultBeforeCalc} ${operator} ${calcNumber}`;
+    outputResult(currentResult, calcDes);
+}
 
-calcDescription= `10 + whatever + ${defualtResult} + like python f-string`
+function getUserInputNumber(){
+    return parseInt(userInput.value);
+    
+}
 
-errorMessage= "An error occured \n" + " tr\\y again \"";
+function add(){
+    const urInput = getUserInputNumber();
+    const initialResult = currentResult;
+    currentResult = currentResult + urInput;
+    description('+', initialResult, urInput);
 
-outputResult(currentResult, errorMessage);
+    const logEntry={
+        operation: 'ADD',
+        prevResult: initialResult,
+        number: urInput,
+        result: currentResult
+    };
+
+    logentries.push(logEntry);
+    console.log(logentries);
+}
+
+function subtract() {
+  const urInput = getUserInputNumber();
+  const initialResult = currentResult;
+  currentResult = currentResult - urInput;
+  description("-", initialResult, urInput);
+}
+
+function multiply() {
+  const urInput = getUserInputNumber();
+  const initialResult = currentResult;
+  currentResult = currentResult * urInput;
+  description("*", initialResult, urInput);
+}
+
+function division() {
+  const urInput = getUserInputNumber();
+  const initialResult = currentResult;
+  currentResult = currentResult / urInput;
+  description("/", initialResult, urInput);
+}
+
+addBtn.addEventListener('click', add);
+subtractBtn.addEventListener('click', subtract);
+multiplyBtn.addEventListener('click', multiply);
+divideBtn.addEventListener('click', division);
