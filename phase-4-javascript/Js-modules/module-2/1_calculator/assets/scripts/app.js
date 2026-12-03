@@ -13,21 +13,25 @@ function getUserInputNumber(){
     
 }
 
+function addingToLog(operationDone, prevResult, number, newResult){
+      const logEntry = {
+        operation: operationDone,
+        prevResult: prevResult,
+        number: number,
+        result: newResult,
+      };
+
+      logentries.push(logEntry);
+      console.log(logentries);
+
+}
+
 function add(){
     const urInput = getUserInputNumber();
     const initialResult = currentResult;
     currentResult = currentResult + urInput;
     description('+', initialResult, urInput);
-
-    const logEntry={
-        operation: 'ADD',
-        prevResult: initialResult,
-        number: urInput,
-        result: currentResult
-    };
-
-    logentries.push(logEntry);
-    console.log(logentries);
+    addingToLog('ADD', initialResult, urInput, currentResult);
 }
 
 function subtract() {
@@ -35,6 +39,8 @@ function subtract() {
   const initialResult = currentResult;
   currentResult = currentResult - urInput;
   description("-", initialResult, urInput);
+
+  addingToLog("SUBTRACT", initialResult, urInput, currentResult);
 }
 
 function multiply() {
@@ -42,6 +48,8 @@ function multiply() {
   const initialResult = currentResult;
   currentResult = currentResult * urInput;
   description("*", initialResult, urInput);
+
+  addingToLog("MULTIPLY", initialResult, urInput, currentResult);
 }
 
 function division() {
@@ -49,6 +57,8 @@ function division() {
   const initialResult = currentResult;
   currentResult = currentResult / urInput;
   description("/", initialResult, urInput);
+
+  addingToLog("DIVIDE", initialResult, urInput, currentResult);
 }
 
 addBtn.addEventListener('click', add);
