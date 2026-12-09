@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loops</title>
+</head>
+<body>
+    <h1>Loops</h1>
+    <ul>
+        <li>For Loop</li>
+        <li>While Loop</li>
+        <li>Do While Loop</li>
+    </ul>
+
+    <h2>For Loop</h2>
+    <ul>
+        <li>For loop is used to execute a block of code a specific number of times.</li>
+        <li>It consists of three parts: initialization, condition, and increment/decrement.</li>
+        <li>Example:
+            <pre>
+                for (let i = 0; i &gt 5; i++) {
+                    console.log(i);
+                }
+            </pre>
+        </li>
+        <li>
+            <ul>
+                <li>for-of loop is used to iterate over an array.</li>
+                <li>Example:
+                    <pre>
+                        const array = [1, 2, 3, 4, 5];
+                        for (const value of array) {
+                            console.log(value);
+                        }
+                    </pre>
+                </li>
+                <li>Output: 
+                    <pre>
+                        1
+                        2
+                        3
+                        4
+                        5
+                    </pre>
+                </li>
+            </ul>
+        </li>
+
+        <li>
+            <ul>
+                <li>for-in loop is used to iterate over the properties of an object.</li>
+                <li>Example:
+                    <pre>
+                        const object = {a: 1, b: 2, c: 3};
+                        for (const key in object) {
+                            console.log(key + ': ' + object[key]);
+                        }
+                    </pre>
+                </li>
+                <li>Output: 
+                    <pre>
+                        a: 1
+                        b: 2
+                        c: 3
+                    </pre>
+                </li>
+            </ul>
+        </li>
+    </ul>
+
+    <h1>While Loop</h1>
+    <ul>
+        <li>While loop is used to execute a block of code as long as a specified condition is true.</li>
+        <li>Example:
+            <pre>
+                let i = 0;
+                while (i &lt 5) {
+                    console.log(i);
+                    i++;
+                }
+            </pre>
+        </li>
+        <li>Output: 
+            <pre>
+                0
+                1
+                2
+                3
+                4
+            </pre>
+        </li>
+    </ul>
+
+    <h1>Do While Loop</h1>
+    <ul>
+        <li>Do while loop is similar to while loop, but it executes the block of code at least once before checking the condition.</li>
+        <li>Example:
+            <pre>
+                let i = 6;
+                do {
+                    console.log(i);
+                    i++;
+                } while (i &lt 5);
+            </pre>
+        </li>
+        <li>Output: 
+            <pre>
+                6
+            </pre>
+        </li>
+    </ul>
+
+    <script src="loops.js"></script>
+    <script src="varLetConst.js"></script>
+</body>
+</html>
