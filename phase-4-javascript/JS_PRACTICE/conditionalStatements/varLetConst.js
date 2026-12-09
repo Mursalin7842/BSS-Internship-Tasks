@@ -30,4 +30,4 @@ if (name === "rafi"){
 }
 
 console.log(bornIn); 
-console.log(hobbies, id); // cant access outside the block scope
+// console.log(hobbies, id); // cant access outside the block scope
