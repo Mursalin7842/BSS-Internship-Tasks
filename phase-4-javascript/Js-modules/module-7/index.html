@@ -5,18 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <title>DOM Interaction</title>
-    <script src="app.js" defer></script>
+    <style>
+      .red-bg {
+        background-color: red;
+      }
+      .visible{
+        display: block;
+      }
+
+      .invisible{
+        display: none;
+      }
+
+    </style>
+    <script src="styling.js" defer></script>
   </head>
   <body>
     <header><h1 id="main-title">Dive into the DOM!</h1></header>
-    <section>
-      <ul>
-        <li class="list-item">Item 1</li>
-        <li class="list-item">Item 2</li>
-        <li class="list-item">Item 3</li>
+    <section class="red-bg">
+      <ul id="item-list">
+        <li class="list-item">Item 1
+          <button class="delete-btn">Delete</button>
+        </li>
+        <li class="list-item">Item 2
+          <button class="delete-btn">Delete</button>
+        </li>
+        <li class="list-item">Item 3
+          <button class="delete-btn">Delete</button>
+        </li>
       </ul>
     </section>
+    <button id="togbtn">Toogle Visibility</button>
 
-    <input type="text" value="default text" />
+    <input id="textinput" type="text" value="default text" />
   </body>
 </html>
