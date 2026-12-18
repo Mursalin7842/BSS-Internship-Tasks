@@ -49,18 +49,36 @@ const updateUi = () =>{
     }
 };
 
-const deleteMovieHandler = (movieId) =>{
+const deleteMovie = movieId => {
     let movieIndex = 0;
-    for(const movieElements of movies){
-        if(movieElements.id === movieId){
-            break;
-        }
-        movieIndex++;
+    for (const movieElements of movies) {
+      if (movieElements.id === movieId) {
+        break;
+      }
+      movieIndex++;
     }
     movies.splice(movieIndex, 1);
 
-    const listRoot = document.getElementById('movie-list');
+    const listRoot = document.getElementById("movie-list");
     listRoot.children[movieIndex].remove();
+};
+
+const deleteMovieHandler = (movieId) =>{
+    const deleteMovieModal = document.getElementById('delete-modal');
+    const cancelDeleteMovieButton = deleteMovieModal.querySelector('.btn--passive');
+    const confirmDeleteMovieButton = deleteMovieModal.querySelector('.btn--danger');
+
+    deleteMovieModal.classList.add("visible");
+
+    cancelDeleteMovieButton.onclick= () => {
+        deleteMovieModal.classList.remove('visible');
+    };
+    
+    confirmDeleteMovieButton.onclick= () => {
+        deleteMovie(movieId);
+        deleteMovieModal.classList.remove('visible');
+        updateUi();
+    };
 };
 
 const renderNewMovieElement = (id, title, imageUrl, rating) => {
