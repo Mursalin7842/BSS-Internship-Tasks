@@ -82,3 +82,17 @@ const findNumIndex = normalArr.findIndex((num)=>{
 
 console.log(findNum);
 console.log(findNumIndex);
+
+//forEach method
+
+const prices = [100, 200, 300, 400, 500];
+const tax = 0.15;
+
+const finalPrices = [];
+
+prices.forEach((priceTag , index)=>{
+    const newPrice = {indexNo: index, TaxedPrice: priceTag + priceTag * tax};
+    finalPrices.push(newPrice);
+});
+
+console.log(finalPrices);
