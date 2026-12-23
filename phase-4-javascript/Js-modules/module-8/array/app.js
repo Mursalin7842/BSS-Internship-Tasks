@@ -29,7 +29,7 @@ console.log(arrayFromString);
 // practice array on dom
 
 // query selector gives us nodelist , which are not array but they are array like objects
-// so we can use Array.form() to conver it into a real array
+// so we can use Array.from() to conver it into a real array
 
 const listItems = document.querySelectorAll("li");
 
