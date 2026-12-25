@@ -110,3 +110,12 @@ const sum = values.reduce((previousElement, currentElement)=>{
 }, 1);
 
 console.log(sum);
+
+
+const hello = "hello-world";
+
+const helloArray= hello.split("-");
+console.log(helloArray);
+
+const helloString = helloArray.join(" + ");
+console.log(helloString);
