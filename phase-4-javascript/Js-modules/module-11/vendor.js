@@ -5,7 +5,7 @@ class AgedPerson {
 }
 
 class Person {
-  name = 'Max';
+  name = "Max";
 
   constructor() {
     // super();
@@ -21,7 +21,7 @@ class Person {
 
   greet() {
     console.log(
-      'Hi, I am ' + this.name + ' and I am ' + this.age + ' years old.'
+      "Hi, I am " + this.name + " and I am " + this.age + " years old.",
     );
   }
 }
@@ -72,38 +72,41 @@ class Person {
 
 const course = {
   // new Object()
-  title: 'JavaScript - The Complete Guide',
-  rating: 5
+  title: "JavaScript - The Complete Guide",
+  rating: 5,
 };
 
 // console.log(Object.getPrototypeOf(course));
 Object.setPrototypeOf(course, {
   // ...Object.getPrototypeOf(course),
-  printRating: function() {
+  printRating: function () {
     console.log(`${this.rating}/5`);
-  }
+  },
 });
 
-const student = Object.create({
-  printProgress: function() {
-    console.log(this.progress);
-  }
-}, {
-  name: {
-    configurable: true,
-    enumerable: true,
-    value: 'Max',
-    writable: true
-  }
-});
+const student = Object.create(
+  {
+    printProgress: function () {
+      console.log(this.progress);
+    },
+  },
+  {
+    name: {
+      configurable: true,
+      enumerable: true,
+      value: "Max",
+      writable: true,
+    },
+  },
+);
 
 // student.name = 'Max';
 
-Object.defineProperty(student, 'progress', {
+Object.defineProperty(student, "progress", {
   configurable: true,
   enumerable: true,
   value: 0.8,
-  writable: false
+  writable: false,
 });
 
 student.printProgress();
