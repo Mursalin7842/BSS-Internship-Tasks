@@ -12,7 +12,38 @@ class Product{
     }
 }
 
-class ShoppingCart{
+class ElementAttribute{
+
+    constructor(attrName, attrValue){
+        this.name = attrName;
+        this.value = attrValue;
+    }
+}
+
+class Component{
+
+    constructor(renderHookId){
+        this.hookId = renderHookId;
+    }
+
+    createRootElement(tag, cssClasses, attributes){
+        const rootElement = document.createElement(tag);
+
+        if(cssClasses){
+            rootElement.className = cssClasses;
+        }
+        if(attributes && attributes.length > 0){
+            for(const attr of attributes){
+                rootElement.setAttribute(attr.name, attr.value);
+            }
+        }
+
+        document.getElementById(this.hookId).append(rootElement);
+        return rootElement;
+    }
+}
+
+class ShoppingCart extends Component{
     items =[];
 
     set cartItems(value){
@@ -28,6 +59,10 @@ class ShoppingCart{
         return sum;
     }
 
+    constructor(renderHookId){
+        super(renderHookId);
+    }
+
     addProduct(product){
         const updatedItems = [...this.items];
         updatedItems.push(product);
@@ -36,7 +71,7 @@ class ShoppingCart{
     }
 
     render(){
-        const cartEl = document.createElement('section');
+        const cartEl = this.createRootElement('section', 'cart');
 
         cartEl.innerHTML = `
             <h2>Total: \$${0}</h2>
@@ -45,13 +80,13 @@ class ShoppingCart{
 
         cartEl.className = 'cart';
         this.totalOutput = cartEl.querySelector('h2');
-        return cartEl;
     }
 }
 
 
-class ProductItem {
-    constructor(product){
+class ProductItem extends Component{
+    constructor(product, renderHookId){
+        super(renderHookId);
         this.product = product;
     }
 
@@ -84,7 +119,7 @@ class ProductItem {
     }
 }
 
-class ProductList {
+class ProductList extends Component{
     products = [
         new Product(
             "A Pillow",
@@ -101,37 +136,35 @@ class ProductList {
         )
     ];
 
+    constructor(renderHookId){
+        super(renderHookId);
+    }
+
     render(){
         
-        const productList = document.createElement('ul');
-
-        productList.className = 'product-list';
+        const productList = this.createRootElement('ul','product-list', [new ElementAttribute('id','product-list')]);
 
         for(const eachProduct of this.products){
 
-            const productItem = new ProductItem(eachProduct);
+            const productItem = new ProductItem(eachProduct,'product-list');
             
-            const productElement = productItem.render();
-
-            productList.append(productElement);
+            productList.append(productItem.render());
 
         }
-
-        return productList;
     }
 }
 
 class Shop {
     render(){
-        const renderProducts = document.getElementById("app");
-        this.cart = new ShoppingCart();
-        const cartElement = this.cart.render();
-        const productList = new ProductList();
-        const productListElement = productList.render();
+        
+        this.cart = new ShoppingCart('app');
+        this.cart.render();
+        const productList = new ProductList('app');
+        productList.render();
 
 
-        renderProducts.append(productListElement);
-        renderProducts.append(cartElement);
+       
+        
     }
 }
 
